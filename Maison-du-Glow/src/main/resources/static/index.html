@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison du Glow | Experiência de Beleza Interativa</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="theme-light">
+
+    <canvas id="canvas-premium"></canvas>
+
+    <div id="tela-home" class="tela-container ativa">
+        <header class="home-navbar">
+            <div class="brand-box">
+                <h1>Maison du Glow</h1>
+                <p>L'ACADÉMIE DE BEAUTÉ</p>
+            </div>
+            <button id="btn-entrar-admin" class="btn-admin-top">
+                <i class="fa-solid fa-lock"></i> Painel do Administrador
+            </button>
+        </header>
+
+        <div class="home-content">
+            <section class="home-hero">
+                <i class="fa-solid fa-crown logo-icon-menu"></i>
+                <h2>Domine a Arte da Beleza</h2>
+                <p class="hero-subtitle">Descubra técnicas exclusivas de maquiagem através de um passo a passo interativo, desenhado para elevar a sua melhor versão.</p>
+                <div class="divisor-ouro"></div>
+                
+                <div class="form-group" style="max-width: 300px; margin: 0 auto 25px auto;">
+                    <label style="color: var(--gold); letter-spacing: 1px; font-weight: 700;">ESCOLHA SEU CURSO:</label>
+                    <select id="selecionar-curso-home" style="width: 100%; padding: 12px; border-radius: 30px; border: 1px solid var(--glass-border); background: var(--card-bg); color: var(--text-main); font-weight: 600; text-align: center;">
+                    </select>
+                </div>
+
+                <button id="btn-iniciar-tutorial" class="btn-menu-principal-luxo">
+                    Iniciar Experiência de Beleza <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+            </section>
+
+            <section class="home-features-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-list-check"></i>
+                    <h3>Nécessaire Interativa</h3>
+                    <p>Marque os produtos que você já tem em mãos e ganhe pontos de brilho a cada etapa concluída.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>Prática Guiada</h3>
+                    <p>Instruções cirúrgicas de aplicação com simulação visual da evolução da maquiagem em tempo real.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-gift"></i>
+                    <h3>Recompensa Final</h3>
+                    <p>Conclua todo o circuito acadêmico para desbloquear um cupom exclusivo da nossa Maison.</p>
+                </div>
+            </section>
+        </div>
+
+        <footer class="home-footer">
+            <p>&copy; 2026 Maison du Glow. Todos os direitos reservados. L'Académie de Haute Beauté.</p>
+        </footer>
+    </div>
+
+    <div id="tela-admin" class="tela-container">
+        <div class="card-admin">
+            <div class="admin-header">
+                <h2>Painel Administrativo</h2>
+                <button class="btn-voltar-home close-admin"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="subtitulo-admin">Gerenciamento interno, controle de cursos e conteúdo multimídia</p>
+            
+            <div class="grid-admin-stats">
+                <div class="stat-box">
+                    <i class="fa-solid fa-scroll"></i>
+                    <h3 id="admin-total-cursos">1</h3>
+                    <p>Cursos Ativos</p>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h3 id="admin-total-etapas">6</h3>
+                    <p>Passos no Curso Atual</p>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-star"></i>
+                    <h3>4.9 / 5</h3>
+                    <p>Avaliação Média</p>
+                </div>
+            </div>
+
+            <div class="admin-split-layout">
+                <div class="config-section">
+                    <div style="border-bottom: 1px dashed var(--glass-border); padding-bottom: 20px; margin-bottom: 20px;">
+                        <h3><i class="fa-solid fa-folder-plus"></i> Criar Novo Curso</h3>
+                        <form id="form-criar-curso" style="display: flex; gap: 10px; align-items: flex-end;">
+                            <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                                <label>Nome do Novo Curso:</label>
+                                <input type="text" id="add-nome-curso" placeholder="Ex: Maquiagem de Noivas Premium" required>
+                            </div>
+                            <button type="submit" class="btn-menu-principal-luxo" style="font-size: 0.85rem; padding: 12px 20px; border-radius: 12px; height: 43px;">
+                                Criar Curso
+                            </button>
+                        </form>
+                    </div>
+
+                    <h3><i class="fa-solid fa-plus-circle"></i> Adicionar Passo ao Curso</h3>
+                    <form id="form-criar-passo">
+                        <div class="form-group">
+                            <label>Selecionar o Curso Destino:</label>
+                            <select id="selecionar-curso-admin" style="width: 100%;">
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Categoria (Ex: Skin Prep, Glow, Eyes):</label>
+                            <input type="text" id="add-categoria" placeholder="Ex: Lip Art" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Título do Passo:</label>
+                            <input type="text" id="add-titulo" placeholder="Ex: Contorno Labial Ombré" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Vídeo Demonstrativo do Passo:</label>
+                            <div class="quadrado-upload-video">
+                                <input type="file" id="add-video-file" accept="video/*">
+                                <div class="upload-content-inside">
+                                    <i class="fa-solid fa-clapperboard-play"></i>
+                                    <span>Escolher arquivo de vídeo</span>
+                                    <small id="status-video-upload">Nenhum arquivo selecionado</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Instruções (Separe cada passo por uma nova linha):</label>
+                            <textarea id="add-instrucoes" rows="3" placeholder="Passo 1&#10;Passo 2&#10;Passo 3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Produtos Recomendados (Separe por vírgula):</label>
+                            <input type="text" id="add-produtos" placeholder="Lápis Marrom, Batom Nude, Gloss Lip Plumper" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Frase de Dica do Maquiador:</label>
+                            <input type="text" id="add-legenda" placeholder="O segredo é esfumar as bordas..." required>
+                        </div>
+                        <button type="submit" class="btn-menu-principal-luxo" style="font-size: 0.95rem; padding: 12px; border-radius: 12px; width: 100%;">
+                            Salvar Novo Passo <i class="fa-solid fa-floppy-disk"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="config-section">
+                    <h3>Configurações Gerais</h3>
+                    <form id="form-config-gerais">
+                        <div class="form-group">
+                            <label>Código do Cupom de Recompensa:</label>
+                            <input type="text" id="config-cupom-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Pontos por Ação de Checklist:</label>
+                            <input type="number" id="config-pontos-input" min="1" required>
+                        </div>
+                        <button type="submit" class="btn-menu-principal-luxo" style="font-size: 0.85rem; padding: 10px; border-radius: 10px; width: 100%; margin-top: 10px; background: transparent; border: 1px solid var(--gold); color: var(--text-main);">
+                            Atualizar Configurações <i class="fa-solid fa-gear"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <button id="btn-voltar-da-admin" class="btn-luxo-primario" style="margin-top: 25px; width: 100%;">Voltar ao Menu Principal</button>
+        </div>
+    </div>
+
+    <div id="tela-tutorial" class="tela-container">
+        <header class="header-premium">
+            <div class="brand-box btn-voltar-home" style="cursor: pointer;">
+                <h1>Maison du Glow</h1>
+                <p>L'ACADÉMIE DE BEAUTÉ</p>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn-circular btn-voltar-home" title="Menu Principal">
+                    <i class="fa-solid fa-house"></i>
+                </button>
+                <button id="toggle-tema" class="btn-circular" title="Mudar Ambiente">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div class="score-badge">
+                    <i class="fa-solid fa-gem"></i>
+                    <span id="pontos-glow">0</span> <small>GLOW POINTS</small>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-layout">
+            <section class="painel-visual">
+                <div class="video-placeholder" id="midia-container-wrapper">
+                    <div id="midia-dinamica-content" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                        <video id="video-tutorial-player" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover;">
+                            <source src="10619174-7586-44e4-9aed-104995c67617.mov" type="video/mp4">
+                            Seu navegador não suporta a tag de vídeo.
+                        </video>
+                    </div>
+                    <div class="legenda-passo">
+                        <p id="legenda-dinamica">Preparando a tela: Higienização e Nutrição profunda.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-luxo">
+                    <div class="trilho-progresso">
+                            <div id="barra-progresso-topo" class="trilho-preenchido"></div>
+                        </div>
+                        <div id="container-marcadores-dinamicos" style="display: contents;"></div>
+                </div>
+            </section>
+
+            <section class="painel-instrucoes">
+                <div class="card-master" id="card-conteudo">
+                </div>
+
+                <div class="navegacao-botoes">
+                    <button id="btn-back" class="btn-luxo-secundario"><i class="fa-solid fa-chevron-left"></i> Etapa Anterior</button>
+                    <button id="btn-next" class="btn-luxo-primario">Avançar Beleza <i class="fa-solid fa-sparkles"></i></button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal-recompensa" class="modal-overlay">
+        <div class="modal-content">
+            <i class="fa-solid fa-crown medalha-ouro"></i>
+            <h2>Você é uma Artista!</h2>
+            <p>Sua maquiagem está concluída. Você acumulou o nível máximo de pontos de brilho.</p>
+            <div class="cupom-box">
+                <span>SEU CUPOM DE RECOMPENSA:</span>
+                <strong id="codigo-cupom">MAISONGLOW20</strong>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <a href="https://www.sephora.com.br/maquiagem/" target="_blank" class="btn-luxo-primario" style="text-decoration: none; background: var(--gold); color: white; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    Entre na loja e utilize seu cupom <i class="fa-solid fa-bag-shopping"></i>
+                </a>
+                <button id="btn-fechar-modal" class="btn-luxo-primario">Pegar Recompensa & Voltar para Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
